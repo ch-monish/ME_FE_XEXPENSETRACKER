@@ -1,0 +1,77 @@
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background-color: #3e3e3e; color: white; font-family: sans-serif; }
+
+.app-wrapper { width: 100%;  margin: 0 auto; padding: 20px; }
+.root{
+  width: 100%;
+}
+/* Desktop: 3 Cols | Mobile: 1 Col */
+.tracker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #626262;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.card-item {
+  background: #f1f1f1;
+  color: #333;
+  padding: 20px;
+  border-radius: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card-label span { font-weight: bold; font-size: 1.2rem; }
+
+/* Desktop: 2 Cols | Mobile: 1 Col */
+.tracking-grid { display: flex; flex-direction: column; gap: 25px; }
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  color: #333;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.actions { display: flex; align-items: center; gap: 8px; }
+.price-tag { color: #f44336; font-weight: bold; margin-right: 10px; }
+
+.icon-btn {
+  border: none; width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; cursor: pointer;
+}
+.edit { background: #ff9304; }
+.delete { background: #f44336; }
+
+/* Modal Styles */
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; }
+.expense-modal { 
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 450px; color: #333;
+}
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.modal-form input, .modal-form select { padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+
+/* BREAKPOINTS */
+@media (min-width: 768px) {
+  .tracker-container { flex-direction: row; }
+  .tracking-grid { flex-direction: row; align-items: flex-start; }
+  .recent-list { flex: 2; }
+  .bar-chart-section { flex: 1; }
+}
